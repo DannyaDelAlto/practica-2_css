@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orgullo y Prejuicio - Dannya del Alto</title>
+    
+    <!-- Importando fuentes elegantes desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- AQUÍ ESTÁ EL CSS INTEGRADO -->
+    <style>
+        /* Paleta de colores inspirada en la película */
+        :root {
+            --color-fondo: #f9f6f0; 
+            --color-texto: #3a3a3a;
+            --color-destaque: #6c7a64; 
+            --color-adorno: #c7bca1; 
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            font-family: 'Lora', serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* DISEÑO DEL ENCABEZADO (HERO) */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 60vh; 
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+
+        .imagen-encabezado {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            opacity: 0.6; 
+            transition: opacity 1s ease;
+        }
+
+        .hero:hover .imagen-encabezado {
+            opacity: 0.8;
+        }
+
+        .titulo-superpuesto {
+            position: absolute;
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .titulo-superpuesto h1 {
+            font-family: 'Cinzel', serif; 
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        .titulo-superpuesto h2 {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            font-weight: 400;
+            margin-top: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 900px;
+            margin: -40px auto 40px auto; 
+            background-color: #ffffff;
+            padding: 50px 60px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* DATOS DE LA ALUMNA */
+        .datos-autor {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--color-destaque);
+        }
+
+        .datos-autor span {
+            margin: 0 15px;
+            color: var(--color-adorno);
+        }
+
+        /* ADORNOS Y DIVISIONES */
+        .adorno-linea {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-adorno), transparent);
+            margin: 40px 0;
+        }
+
+        /* ESTILOS DEL TEXTO DE LA RESEÑA */
+        .contenido-resena p {
+            margin-bottom: 25px;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+
+        .letra-capital {
+            float: left;
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            line-height: 0.8;
+            margin-right: 8px;
+            color: var(--color-destaque);
+        }
+
+        /* ESTILOS DE LAS IMÁGENES DENTRO DEL TEXTO */
+        .imagen-flotante-derecha {
+            float: right;
+            width: 300px;
+            margin: 10px 0 20px 30px;
+            border-radius: 4px;
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.1);
+            border: 5px solid #fff;
+        }
+
+        .imagen-flotante-izquierda {
+            float: left;
+            width: 300px;
+            margin: 10px 30px 20px 0;
+            border-radius: 4px;
+            box-shadow: -4px 4px 15px rgba(0,0,0,0.1);
+            border: 5px solid #fff;
+        }
+
+        .imagen-centrada {
+            display: block;
+            width: 80%;
+            margin: 40px auto;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* SECCIÓN DEL VIDEO */
+        .seccion-multimedia {
+            text-align: center;
+        }
+
+        .seccion-multimedia h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--color-destaque);
+        }
+
+        .contenedor-video {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Modificado para que el video nativo se ajuste correctamente */
+        .contenedor-video video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* PIE DE PÁGINA / TECNOLOGÍA */
+        .tecnologia {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .tecnologia h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--color-destaque);
+        }
+
+        .imagen-logo {
+            width: 120px;
+            margin-top: 15px;
+            filter: grayscale(80%); 
+            transition: filter 0.3s ease;
+        }
+
+        .imagen-logo:hover {
+            filter: grayscale(0%); 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado con la imagen principal -->
+    <header class="hero">
+        <img src="darcy y el.jpg" alt="Darcy y Elizabeth" class="imagen-encabezado">
+        <div class="titulo-superpuesto">
+            <h1>Hola Mundo</h1>
+            <h2>Reseña Literaria: Orgullo y Prejuicio</h2>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Datos de la alumna -->
+        <div class="datos-autor">
+            <p><b>Desarrollado por:</b> Dannya del Alto <span>|</span> <b>Matrícula:</b> 2101700</p>
+        </div>
+
+        <div class="adorno-linea"></div>
+
+        <!-- Cuerpo de la reseña -->
+        <article class="contenido-resena">
+            
+            <p><span class="letra-capital">B</span>ingley y Jane, Darcy y Elizabeth, Lydia y Wickham luchan para obtener el objeto de su pasión, deben participar en el juego que la sociedad en que viven les propone y deben ganarlo. Sin saltarse las reglas, pero con un tesón capaz de vencer cualquier barrera, llegarán a toda costa a ese matrimonio que para ellos habrá de marcar el inicio de la felicidad soñada.</p>
+            
+            <img src="el.jpg" alt="Mr. Darcy" class="imagen-flotante-derecha">
+
+            <p>La historia es narrada en tercera persona. El título hace referencia a los dos personajes principales, Elizabeth es el prejuicio y Darcy representa el orgullo pero en algún punto los dos representan tanto el orgullo como el prejuicio por sus niveles socioeconómicos en la sociedad y se llegan a juzgar por esto mismo.</p>
+
+            <p>Este libro es de mis favoritos porque desde hace mucho tiempo que ya había visto la película del 2005, me gusta tanto la historia, sus personajes y la época en que se desarrolla la trama. Está dividido en capítulos, cada capítulo es nombrado con un número y la historia es contada cronológicamente.</p> 
+
+            <img src="luz sol.jpg" alt="Amanecer romántico" class="imagen-flotante-izquierda">
+
+            <p>El siglo XVIII era una época en donde el respeto, los valores, la educación, la inteligencia y el conocimiento de las artes demostraban la clase de persona que eras; sin dejar a un lado tu economía y tu árbol genealógico, que representaban tu rango social. Yo creo que fue una etapa de la vida humana en la que las apariencias y la imagen de las personas era lo más importante. Si te gusta la forma de hablar de esa época, las formalidades y el romanticismo, entonces te será muy fácil de leer. Si por el contrario no te gusta nada de lo que acabo de decir, entonces te será una lectura muy pesada. No considero que vaya dirigido a ninguna audiencia en especial.</p>
+
+            <img src="herben.jpg" alt="Familia Bennet" class="imagen-centrada">
+
+            <p>La historia trata sobre la familia Bennet, una familia no tan afortunada para ser de clase alta ni tan pobre para ser de clase baja. La señora Bennet es una madre preocupada por el futuro de sus hijas, empeñada en casarlas a todas con un caballero de buena familia y fortuna.</p> 
+            
+            <img src="padres.jpg" alt="Señor y Señora Bennet" class="imagen-flotante-derecha">
+            
+            <p>Aunque el personaje puede llegar a ser poco agradable, siempre su intención es buena. Es una mamá que al saber que no puede heredarles nada, decide entrar en papel de casadera para evitar que sus hijas lleguen a ser pobres. El señor Bennet es un caballero honrado y honesto. Él no está de acuerdo con la idea de su esposa sobre casar a sus hijas sólo por dinero, considera que lo importante para pensar en matrimonio es el amor puro y el respeto a tu pareja.</p>
+
+            <img src="bent.jpg" alt="Hermanas Bennet" class="imagen-flotante-izquierda">
+
+            <p>Las cinco hijas, Jane, Elizabeth, Mary, Catherine y Lydia tienen personalidades e ideas muy diferentes, lo cual llega a crear problemas en la familia. Jane considera a todos inocentes y de buen corazón, incapaz de juzgar mal a alguien. Elizabeth es divertida, directa y muy emocional. Mary sólo tiene algunos diálogos, pero jamás tiene una participación importante en la historia. Catherine y Lydia son muy unidas, ambas muy locas, atrevidas y extravagantes. Algunas veces no llegan a tener respeto ni por ellas mismas, dejándose así en ridículo.</p>
+
+            <p>Esta familia con grandes personalidades se ve afectada a la llegada a Netherfield de los hermanos Bingley y del amigo de la familia, el señor Darcy. Gracias a ellos la señora Bennet tendrá muchos dolores de cabeza y las hermanas sufrirán varios cambios de emociones, personajes malcriados y gran fama. Ya que es una historia romántica, al final el amor triunfa sobre todas las cosas, al menos en dos casos. Y la felicidad llega con apellido y en clase alta.</p>
+
+            <p>Algo de lo que más amo de este libro es el romance, el amor y el hecho de que el deseo y el querer a esa persona contigo no se necesita demostrar con escenas subidas de tono. Realmente llegas a sentir todos sus sentimientos representados de manera compleja, ya que no sabían retratar lo que sentían por el otro, y es increíble leerlo y verlo en la película. Por eso decidí que esta reseña sea de esto, amo el personaje de Darcy y cómo es un personaje complejo pero fácil de entenderlo.</p>
+
+        </article>
+
+        <!-- Sección extra: Video Tráiler Local -->
+        <div class="adorno-linea"></div>
+        <section class="seccion-multimedia">
+            <h2>Sumérgete en la Historia</h2>
+            <p>Rain Scene - Orgullo y Prejuicio (2005)</p>
+            <div class="contenedor-video">
+                <!-- Etiqueta de video nativa de HTML5 para archivos locales -->
+                <video controls style="border-radius: 8px;">
+                    <source src="rain scene.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de este video.
+                </video>
+            </div>
+        </section>
+
+        <!-- Sección de Tecnología con 2 logos -->
+        <div class="adorno-linea"></div>
+        <footer class="tecnologia">
+            <h3>Tecnología Utilizada</h3>
+            <p>Esta interfaz fue estructurada y diseñada utilizando los estándares web:</p>
+            
+            <!-- Contenedor alineado para los dos logos -->
+            <div style="display: flex; justify-content: center; gap: 30px; margin-top: 15px;">
+                <img src="logo_html.jpg" alt="Logotipo de HTML5" class="imagen-logo" style="margin-top: 0;">
+                <img src="logo_css.jpg" alt="Logotipo de CSS3" class="imagen-logo" style="margin-top: 0;">
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
